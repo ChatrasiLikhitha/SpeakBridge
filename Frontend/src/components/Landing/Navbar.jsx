@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -122,25 +123,25 @@ export default function Navbar() {
             gap: "12px",
           }}
         >
-          <a
-            href="#"
-            style={{
-              textDecoration: "none",
-              color: "#6B7280",
-              fontWeight: "500",
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.color = "#111827";
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.color = "#6B7280";
-            }}
-          >
-            Login
-          </a>
+          <Link
+  to="/login"
+  style={{
+    textDecoration: "none",
+    color: "#6B7280",
+    fontWeight: "500",
+  }}
+  onMouseEnter={(e) => {
+    e.currentTarget.style.color = "#111827";
+  }}
+  onMouseLeave={(e) => {
+    e.currentTarget.style.color = "#6B7280";
+  }}
+>
+  Login
+</Link>
 
-          <a
-            href="#"
+          <Link
+            to="/register"
             style={{
               background:
                 "linear-gradient(135deg,#FF6B6B,#FF8E53)",
@@ -164,7 +165,7 @@ export default function Navbar() {
             }}
           >
             Get Started
-          </a>
+          </Link>
 
           {/* Mobile Menu */}
           <button
@@ -192,9 +193,9 @@ export default function Navbar() {
           }}
         >
           {[...navItems, "Login"].map((item) => (
-            <a
+            <Link
               key={item}
-              href="#"
+              to={item === "Login" ? "/login" : "/register"}
               style={{
                 display: "block",
                 padding: "12px 0",
@@ -203,7 +204,7 @@ export default function Navbar() {
               }}
             >
               {item}
-            </a>
+            </Link>
           ))}
         </div>
       )}
