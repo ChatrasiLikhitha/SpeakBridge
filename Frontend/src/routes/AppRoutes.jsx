@@ -8,7 +8,7 @@ import Login from "../pages/Login";
 import Register from "../pages/Register";
 import ForgotPassword from "../pages/ForgotPassword";
 import EmailVerification from "../pages/EmailVerification";
-
+import ResetPassword from "../pages/ResetPassword";
 // Main App Pages
 import Dashboard from "../pages/Dashboard";
 import MeetingScheduler from "../pages/MeetingScheduler";
@@ -30,8 +30,8 @@ function AppRoutes() {
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
-        <Route path="/verify-email" element={<EmailVerification />} />
-
+        <Route path="/email-verification" element={<EmailVerification />} />
+        <Route path="/reset-password" element={<ResetPassword />} />
         {/* Main Application */}
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/scheduler" element={<MeetingScheduler />} />
